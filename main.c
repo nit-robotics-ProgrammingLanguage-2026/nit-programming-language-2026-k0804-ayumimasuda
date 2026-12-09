@@ -1,3 +1,39 @@
 #include <stdio.h>
-void g(int *p,int *q){int t=*p,r=0;while(t>0){r=(r<<1)|(t&1);t>>=1;}*q=r;}
-int main(void){int n,m;scanf("%d",&n);if(n<=0){printf("NG");return 0;}g(&n,&m);printf("%d,%d",n,m);return 0;}
+
+/* 入力された整数のビット列を逆順にした値を求める関数 */
+void reverse_bits(int *input_number, int *reversed_number)
+{
+    int current_value = *input_number;
+    int result_value = 0;
+
+    /* 下位ビットから順に取り出して逆順に並べる */
+    while (current_value > 0)
+    {
+        result_value = (result_value << 1) | (current_value & 1);
+        current_value >>= 1;
+    }
+
+    *reversed_number = result_value;
+}
+
+int main(void)
+{
+    int input_number;
+    int reversed_number;
+
+    scanf("%d", &input_number);
+
+    /* 0以下は仕様上NG */
+    if (input_number <= 0)
+    {
+        printf("NG");
+        return 0;
+    }
+
+    /* ビット列を逆順にした値を計算 */
+    reverse_bits(&input_number, &reversed_number);
+
+    printf("%d,%d", input_number, reversed_number);
+
+    return 0;
+}
